@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snehal Pawar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #000000; --dark: #0A0A0A; --surface: #111111; --surface-2: #1A1A1A;
+  --border: #222222; --white: #FFFFFF; --white-dim: #AAAAAA; --white-muted: #555555;
+  --yellow: #F5C518; --yellow-dim: rgba(245,197,24,0.12);
+  --font: 'Inter', -apple-system, system-ui, sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font); background:var(--black); color:var(--white); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+::selection { background:var(--yellow); color:var(--black); }
+
+/* Animations */
+@keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+@keyframes revealLine { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+.anim { opacity:0; transform:translateY(40px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+.anim.vis { opacity:1; transform:translateY(0); }
+.d1 { transition-delay:0.1s; } .d2 { transition-delay:0.2s; } .d3 { transition-delay:0.3s; } .d4 { transition-delay:0.4s; }
+
+/* Nav */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:24px 48px; display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.8); backdrop-filter:blur(24px); }
+nav .name { font-size:14px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+nav .name span { color:var(--yellow); }
+nav .links { display:flex; gap:32px; }
+nav .links a { text-decoration:none; color:var(--white-muted); font-size:12px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; transition:color 0.3s; }
+nav .links a:hover { color:var(--yellow); }
+
+/* Hero */
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; padding:0 48px 80px; max-width:1400px; margin:0 auto; }
+.hero .label { font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--yellow); margin-bottom:32px; animation:fadeUp 0.8s ease both 0.2s; }
+.hero h1 { font-size:clamp(48px,8vw,96px); font-weight:900; line-height:0.95; letter-spacing:-4px; margin-bottom:40px; animation:fadeUp 0.8s ease both 0.4s; }
+.hero h1 .y { color:var(--yellow); }
+.hero .sub { font-size:18px; line-height:1.8; color:var(--white-dim); max-width:620px; font-weight:300; animation:fadeUp 0.8s ease both 0.6s; }
+.hero .line { width:80px; height:3px; background:var(--yellow); margin-top:48px; transform-origin:left; animation:revealLine 1s ease both 1s; }
+
+/* Section */
+section { padding:120px 48px; }
+.wrap { max-width:1200px; margin:0 auto; }
+.tag { font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; color:var(--yellow); margin-bottom:20px; }
+h2 { font-size:clamp(36px,5vw,64px); font-weight:900; line-height:1.0; letter-spacing:-2px; margin-bottom:24px; }
+h2 .y { color:var(--yellow); }
+h3 { font-size:28px; font-weight:800; letter-spacing:-0.5px; margin-bottom:12px; }
+.txt { color:var(--white-dim); font-size:17px; line-height:1.8; max-width:680px; font-weight:300; }
+.sep { border:none; border-top:1px solid var(--border); max-width:1200px; margin:0 auto; }
+
+/* Metric strip */
+.metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border-radius:16px; overflow:hidden; margin:48px 0; }
+.m { background:var(--surface); padding:40px 24px; text-align:center; transition:background 0.3s; }
+.m:hover { background:var(--surface-2); }
+.m .n { font-size:clamp(28px,3vw,42px); font-weight:900; letter-spacing:-1px; color:var(--yellow); }
+.m .l { font-size:11px; color:var(--white-muted); margin-top:8px; letter-spacing:0.5px; font-weight:600; text-transform:uppercase; }
+
+/* Cards */
+.card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:40px; margin-bottom:12px; transition:border-color 0.3s, transform 0.3s; }
+.card:hover { border-color:var(--yellow); transform:translateY(-3px); }
+.card .ct { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--yellow); margin-bottom:12px; }
+.card .ch { font-size:22px; font-weight:800; letter-spacing:-0.3px; margin-bottom:8px; }
+.card .ch a { color:var(--white); text-decoration:none; transition:color 0.3s; }
+.card .ch a:hover { color:var(--yellow); }
+.card .cd { font-size:14px; color:var(--white-dim); line-height:1.7; font-weight:300; }
+.card .cr { font-size:11px; color:var(--yellow); font-weight:700; margin-top:14px; letter-spacing:1.5px; text-transform:uppercase; }
+
+/* Newsletter cards */
+.nl { border-left:3px solid var(--yellow); background:var(--surface); padding:28px 36px; margin-bottom:8px; border-radius:0 16px 16px 0; transition:transform 0.3s; }
+.nl:hover { transform:translateX(6px); }
+.nl .nd { font-size:11px; color:var(--white-muted); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+.nl .nt { font-size:22px; font-weight:800; margin:8px 0; letter-spacing:-0.3px; }
+.nl .ne { font-size:14px; color:var(--white-dim); font-style:italic; font-weight:300; line-height:1.7; }
+
+/* Podcast */
+.pod { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:48px; }
+.pod-guest { padding:14px 0; border-bottom:1px solid var(--border); font-size:15px; }
+.pod-guest:last-of-type { border-bottom:none; }
+.pod-guest strong { color:var(--white); font-weight:700; }
+.pod-guest span { color:var(--white-muted); font-weight:300; }
+.pod-links { margin-top:28px; display:flex; gap:12px; flex-wrap:wrap; }
+.pod-links a { display:inline-flex; align-items:center; gap:8px; padding:12px 24px; border:1px solid var(--border); border-radius:100px; color:var(--white); text-decoration:none; font-size:13px; font-weight:700; letter-spacing:0.5px; transition:all 0.3s; }
+.pod-links a:hover { border-color:var(--yellow); color:var(--yellow); background:var(--yellow-dim); }
+
+/* Comms items */
+.comms { border-left:3px solid var(--yellow); padding:20px 28px; margin-bottom:12px; background:var(--surface); border-radius:0 12px 12px 0; }
+.comms .comms-t { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--yellow); margin-bottom:6px; }
+.comms .comms-h { font-size:18px; font-weight:700; margin-bottom:6px; }
+.comms .comms-d { font-size:14px; color:var(--white-dim); line-height:1.7; font-weight:300; }
+
+/* Awards */
+.awards { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:8px; margin-top:32px; }
+.aw { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:28px; transition:border-color 0.3s; }
+.aw:hover { border-color:var(--yellow); }
+.aw .ay { font-size:11px; font-weight:800; color:var(--yellow); letter-spacing:1px; }
+.aw .an { font-size:17px; font-weight:800; margin:8px 0 4px; }
+.aw .ao { font-size:13px; color:var(--white-muted); }
+
+/* Press */
+.press { display:flex; flex-wrap:wrap; justify-content:center; gap:16px 48px; padding:40px 0; }
+.press span { font-size:22px; font-weight:800; color:var(--white-muted); transition:color 0.3s; letter-spacing:-0.5px; }
+.press span:hover { color:var(--yellow); }
+
+/* Education */
+.edu { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:48px; margin-top:40px; }
+.edu-path { display:flex; gap:24px; margin-top:24px; flex-wrap:wrap; }
+.edu-step { flex:1; min-width:200px; padding:20px; border:1px solid var(--border); border-radius:12px; text-align:center; transition:border-color 0.3s; }
+.edu-step:hover { border-color:var(--yellow); }
+.edu-step .es-title { font-size:16px; font-weight:800; margin-bottom:4px; }
+.edu-step .es-school { font-size:12px; color:var(--white-muted); }
+.edu-step .es-year { font-size:11px; color:var(--yellow); font-weight:700; margin-top:8px; }
+
+/* Gallery (small) */
+.gallery { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:12px; margin:32px 0; }
+.gi { border-radius:12px; overflow:hidden; border:1px solid var(--border); transition:transform 0.3s; }
+.gi:hover { transform:scale(1.02); }
+.gi img { width:100%; height:auto; display:block; }
+.gi .gl { padding:10px 14px; background:var(--surface); font-size:11px; color:var(--white-muted); font-weight:600; letter-spacing:0.5px; }
+
+/* CTA */
+.cta { background:var(--yellow); color:var(--black); border-radius:16px; padding:64px; text-align:center; }
+.cta h3 { font-size:clamp(28px,4vw,40px); font-weight:900; color:var(--black); letter-spacing:-1px; margin-bottom:16px; }
+.cta p { color:rgba(0,0,0,0.7); max-width:700px; margin:0 auto; font-weight:400; font-size:16px; line-height:1.7; }
+.cta .cta-email { margin-top:32px; }
+.cta .cta-email a { color:var(--black); text-decoration:none; font-size:20px; font-weight:900; letter-spacing:-0.5px; border-bottom:3px solid var(--black); padding-bottom:2px; }
+.cta .cta-sub { font-size:14px; color:rgba(0,0,0,0.5); margin-top:12px; }
+.cta .cta-sub a { color:rgba(0,0,0,0.7); text-decoration:none; font-weight:600; }
+
+footer { padding:32px 48px; text-align:center; font-size:12px; color:var(--white-muted); letter-spacing:1px; }
+
+@media (max-width:768px) {
+  nav { padding:16px 20px; } nav .links { gap:16px; } nav .links a { font-size:10px; }
+  .hero, section { padding-left:20px; padding-right:20px; }
+  .hero h1 { letter-spacing:-2px; }
+  .metrics { grid-template-columns:repeat(2,1fr); }
+  .edu-path { flex-direction:column; }
+  .cta { padding:36px 24px; }
+  section { padding:80px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="name">SNEHAL <span>PAWAR</span></div>
+  <div class="links">
+    <a href="#work">Work</a>
+    <a href="#writing">Writing</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="label">Communications Portfolio</div>
+  <h1>I translate<br>complex tech<br>into stories<br>that <span class="y">land.</span></h1>
+  <p class="sub">12+ years making the technically dense, politically sensitive, and fundamentally misunderstood accessible to everyone who needs to understand it. Sole comms function at Powerledger. Four markets. One person.</p>
+  <div class="line"></div>
+</div>
+
+<hr class="sep">
+
+<!-- NUMBERS -->
+<section>
+  <div class="wrap">
+    <div class="tag anim">By the numbers</div>
+    <h2 class="anim">One person.<br><span class="y">These results.</span></h2>
+    <div class="metrics anim">
+      <div class="m"><div class="n">109M</div><div class="l">Total Social Reach</div></div>
+      <div class="m"><div class="n">3,500+</div><div class="l">Media Outlets</div></div>
+      <div class="m"><div class="n">15k</div><div class="l">Backlinks Earned</div></div>
+      <div class="m"><div class="n">5.1%</div><div class="l">X Engagement</div></div>
+    </div>
+    <div class="metrics anim">
+      <div class="m"><div class="n">6.3%</div><div class="l">LinkedIn Engagement</div></div>
+      <div class="m"><div class="n">620</div><div class="l">Posts (Target: 540)</div></div>
+      <div class="m"><div class="n">96%</div><div class="l">Form Completion</div></div>
+      <div class="m"><div class="n">+175%</div><div class="l">AI Referral Traffic</div></div>
+    </div>
+    <div class="metrics anim">
+      <div class="m"><div class="n">+524%</div><div class="l">Impressions (First 6mo)</div></div>
+      <div class="m"><div class="n">+188%</div><div class="l">Reach Growth QoQ</div></div>
+      <div class="m"><div class="n">75%</div><div class="l">Award Win Rate</div></div>
+      <div class="m"><div class="n">4</div><div class="l">Markets Served</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- WRITING -->
+<section id="writing">
+  <div class="wrap">
+    <div class="tag anim">Executive Thought Leadership</div>
+    <h2 class="anim">Executive thought leadership.<br>I research, draft, and <span class="y">produce it.</span></h2>
+    <p class="txt anim">I develop the thought leadership articles published on Forbes under our founder's byline. End-to-end: research, narrative framing, drafting, and production. Topics span AI energy demand, DeFi governance, grid infrastructure, and global policy.</p>
+
+    <div style="margin-top:36px;">
+      <div class="card anim">
+        <div class="ct">Forbes</div>
+        <div class="ch"><a href="https://www.forbes.com/sites/jemmagreen/2026/05/27/ais-disinflationary-promise-runs-on-inflationary-energy/" target="_blank">AI's Disinflationary Promise Runs on Inflationary Energy &#8599;</a></div>
+        <div class="cd">How AI's promise of cheaper everything collides with a physical constraint: it needs more electricity than the grid can deliver.</div>
+        <div class="cr">Researched, drafted, and produced</div>
+      </div>
+      <div class="card anim">
+        <div class="ct">Forbes</div>
+        <div class="ch"><a href="https://www.forbes.com/sites/jemmagreen/2026/04/11/285m-hack-proved-defis-decentralisation-promise-is-still-a-fiction/" target="_blank">$285M Hack Proved DeFi's Decentralisation Promise Is Still a Fiction &#8599;</a></div>
+        <div class="cd">How the Drift Protocol exploit exposed the gap between DeFi's decentralisation branding and its operational reality.</div>
+        <div class="cr">Researched, drafted, and produced</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- BLOG / PR / RESEARCH -->
+<section>
+  <div class="wrap">
+    <div class="tag anim">Blogs, Announcements & Research</div>
+    <h2 class="anim">Everything on <span class="y">powerledger.io/media</span><br>from 2023 onwards is mine.</h2>
+
+    <div style="margin-top:32px;">
+      <div class="card anim">
+        <div class="ct">Product Blog</div>
+        <div class="ch"><a href="https://powerledger.io/media/introducing-transactive-lite-a-faster-path-to-peer-to-peer-energy-trading/" target="_blank">Introducing Transactive Lite: A Faster Path to P2P Energy Trading &#8599;</a></div>
+        <div class="cd">Announcing a batch-based P2P trading deployment that operates on existing meter data with no real-time connectivity requirements. Deployment in days, not months.</div>
+      </div>
+      <div class="card anim">
+        <div class="ct">Announcement / PR</div>
+        <div class="ch"><a href="https://powerledger.io/media/powerledgers-tracex-is-now-integrated-with-ercot-electric-reliability-council-of-texas/" target="_blank">TraceX Is Now Integrated with ERCOT &#8599;</a></div>
+        <div class="cd">Expanding voluntary RECs registry coverage in the US. C&amp;I buyers, brokers, and traders can now access, compare, and purchase ERCOT RECs directly through TraceX.</div>
+      </div>
+      <div class="card anim">
+        <div class="ct">Research / Whitepapers</div>
+        <div class="ch">Co-produced research with ISGF, IEX, and GBBC</div>
+        <div class="cd">Contributed to and supported the production of research reports and whitepapers with India Smart Grid Forum (ISGF), Indian Energy Exchange (IEX), and Global Blockchain Business Council (GBBC). Used for lead generation, industry positioning, and regulatory engagement.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- NEWSLETTERS -->
+<section>
+  <div class="wrap">
+    <div class="tag anim">Newsletters</div>
+    <h2 class="anim">Long-form comms<br>I <span class="y">write and send.</span></h2>
+    <p class="txt anim" style="margin-bottom:32px;">Each edition blends industry analysis, product narrative, and thought leadership. I research, write, and produce these end to end.</p>
+
+    <div class="nl anim"><div class="nd">May 2026</div><div class="nt">AI Energy Demand Is Exposing the Grid's Fault Lines</div><div class="ne">"On May 4, 2026, NERC issued a rare Level 3 'Essential Actions' alert. Data center power draw now poses a systemic risk to the stability of North America's entire grid."</div></div>
+    <div class="nl anim"><div class="nd">December 2025</div><div class="nt">We Can Print Dollars. Not Watts.</div><div class="ne">"Electricity is becoming something we notice only when it refuses to bend to our will. Unlike money, energy cannot be printed, and AI's future depends on the power we can deliver."</div></div>
+    <div class="nl anim"><div class="nd">July 2025</div><div class="nt">AI Is Pushing the Grid to Its Limits and That Might Be a Good Thing</div><div class="ne">"The next generation of data centres will use 20 times the electricity of a standard hyperscale facility today."</div></div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- PODCAST -->
+<section>
+  <div class="wrap">
+    <div class="tag anim">Podcast Production</div>
+    <h2 class="anim">Unblock'd<br>by Dr. Jemma <span class="y">Green.</span></h2>
+    <p class="txt anim" style="margin-bottom:32px;">Full pipeline ownership: research, narrative design, question drafting, recording, editing, publishing. Transitioned from audio-only to video.</p>
+
+    <div class="pod anim">
+      <h3 style="margin-bottom:16px;">Notable Guests</h3>
+      <div class="pod-guest"><strong>Brittany Kaiser</strong> <span>Cambridge Analytica whistleblower &mdash; Crypto regulation, AI, data ownership</span></div>
+      <div class="pod-guest"><strong>Clara Tsao</strong> <span>Filecoin Foundation, former Presidential Innovation Fellow</span></div>
+      <div class="pod-guest"><strong>Arthur Breitman</strong> <span>Tezos founder &mdash; Self-amending blockchain governance</span></div>
+      <div class="pod-guest"><strong>Ryne Saxe</strong> <span>Eco &mdash; Stablecoins, sovereignty, permissionless design</span></div>
+      <div class="pod-guest"><strong>Austin Federa</strong> <span>DoubleZero, ex-Solana Labs &mdash; Infrastructure for Web3</span></div>
+      <div class="pod-guest"><strong>Ryan Zurrer</strong> <span>Dialectic Group &mdash; Renewables, AI, tokenised assets</span></div>
+      <div class="pod-links">
+        <a href="https://open.spotify.com/show/2l5vG5N6F8PLlTspIjUkE0" target="_blank">&#9654; Spotify</a>
+        <a href="https://youtube.com/@unblockdbyjemmagreen" target="_blank">&#9654; YouTube</a>
+        <a href="https://powerledger.io/media/" target="_blank">&#9654; All Episodes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- WHAT I OWN AT POWERLEDGER -->
+<section id="work">
+  <div class="wrap">
+    <div class="tag anim">Powerledger &mdash; June 2023 to Present</div>
+    <h2 class="anim">Sole comms hire.<br><span class="y">Full ownership.</span></h2>
+    <p class="txt anim" style="margin-bottom:32px;">Award-winning clean energy tech company that pioneered blockchain-based P2P energy trading globally. Clients in 11+ countries. I built the entire communications function from scratch.</p>
+
+    <div class="comms anim"><div class="comms-t">Executive Communications & Thought Leadership</div><div class="comms-h">The founder's entire public voice</div><div class="comms-d">Forbes thought leadership, social presence (X, LinkedIn), keynotes at Solana Breakpoint, International Energy Week London, India Smart Utility Week, Consensus 2025, Power Surge 2.0 (alongside NVIDIA/Mitsubishi leaders), Crypto Valley Conference Zug. End-to-end podcast production.</div></div>
+    <div class="comms anim"><div class="comms-t">Product & Partnership Communications</div><div class="comms-h">Major announcements across blockchain, energy, enterprise</div><div class="comms-d">Solana integration, MYTILINEOS/Protergia, TraceX ERCOT, Transactive Lite, Energie Steiermark P2P Austria, Superlogic $13.7M Series A, Google Cloud Sustainability Partner.</div></div>
+    <div class="comms anim"><div class="comms-t">Media Relations & PR</div><div class="comms-h">Agency coordination, earned media, award submissions</div><div class="comms-d">7 PR announcements in 3,500+ outlets. 15k backlinks. Organic coverage in Cointelegraph, CMC, Binance. 75% award submission win rate.</div></div>
+    <div class="comms anim"><div class="comms-t">Issues & Reactive Communications</div><div class="comms-h">High-scrutiny environment, multi-jurisdictional narrative</div><div class="comms-d">Blockchain, crypto, and energy regulation intersect differently in every market. I navigate that across India, the US, the EU, and APAC daily.</div></div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="wrap">
+    <div class="tag anim">Recognition</div>
+    <h2 class="anim">Awards I <span class="y">wrote</span> and won.</h2>
+    <p class="txt anim">Managed the full submission process: applications, supporting collateral, positioning narrative.</p>
+    <div class="awards anim">
+      <div class="aw"><div class="ay">2024</div><div class="an">Best Blockchain Application for Social Good</div><div class="ao">Global Blockchain Show, Dubai</div></div>
+      <div class="aw"><div class="ay">2024</div><div class="an">World Summit Awards: Environment & Green Energy</div><div class="ao">WSA (TraceX)</div></div>
+      <div class="aw"><div class="ay">2024</div><div class="an">Best Web3 Solution in Switzerland</div><div class="ao">Global Financial Market Review</div></div>
+      <div class="aw"><div class="ay">2024</div><div class="an">Top 50 Companies in Crypto Valley</div><div class="ao">CV VC Report</div></div>
+      <div class="aw"><div class="ay">2024</div><div class="an">Renewable Energy Markets Award</div><div class="ao">Innovation & New Market Approaches</div></div>
+      <div class="aw"><div class="ay">2024</div><div class="an">Google Cloud Sustainability Partner</div><div class="ao">Google Cloud Partner Advantage</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- PRESS -->
+<section>
+  <div class="wrap">
+    <div class="tag anim">Media Presence</div>
+    <h2 class="anim">Coverage during<br>my <span class="y">tenure.</span></h2>
+    <div class="press anim">
+      <span>Forbes</span><span>Bloomberg</span><span>TechCrunch</span><span>CNET</span>
+      <span>CoinDesk</span><span>Cointelegraph</span><span>Binance</span>
+      <span>Solana DePIN</span><span>Globe Newswire</span><span>CryptoGlobe</span>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- ABOUT / EDUCATION -->
+<section id="about">
+  <div class="wrap">
+    <div class="tag anim">About</div>
+    <h2 class="anim">A non-traditional<br><span class="y">path.</span></h2>
+    <p class="txt anim">I started with a BCA in Computer Applications. Then I found psychology. Not the career-switch clich&eacute;, but a genuine realization that understanding how people process information, make decisions under uncertainty, and respond to complex or threatening narratives is the actual foundation of effective communications. I went back and did a BA in Psychology, then an MA. Not an MBA. I chose to understand audiences at a cognitive level rather than a spreadsheet level. That choice has shaped everything I do: how I frame emerging technology for sceptical regulators, how I write for enterprise buyers who don't have time to care, how I structure a Forbes article so the argument lands before the reader decides it's too technical.</p>
+
+    <div class="edu anim">
+      <div class="edu-path">
+        <div class="edu-step"><div class="es-title">BCA</div><div class="es-school">Pune University</div><div class="es-year">2009 - 2013</div></div>
+        <div class="edu-step"><div class="es-title">BA Psychology</div><div class="es-school">Mumbai University</div><div class="es-year">2018 - 2020</div></div>
+        <div class="edu-step"><div class="es-title">MA Psychology</div><div class="es-school">RD National College</div><div class="es-year">2020 - 2022</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<!-- CTA -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta anim">
+      <h3>Let's talk.</h3>
+      <p>I've spent my career being the person in the room who says "wait, nobody outside this building will understand what you just said" and then fixing it. Blockchain, energy markets, DeFi governance, P2P trading, tokenomics. I've made all of it make sense to people who had no reason to care until I gave them one. I'm looking for the next version of that problem. If you're building something complex and important and need someone who can make the world understand why it matters, I'd love to talk.</p>
+      <div class="cta-email"><a href="mailto:pawar.snehaa205@gmail.com">pawar.snehaa205@gmail.com</a></div>
+      <div class="cta-sub">+91 829 1330 789 &nbsp;&middot;&nbsp; Bengaluru, India &nbsp;&middot;&nbsp; <a href="https://linkedin.com/in/snehalpawar" target="_blank">LinkedIn</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>&#169; 2026 SNEHAL PAWAR</footer>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold:0.08, rootMargin:'0px 0px -40px 0px' });
+document.querySelectorAll('.anim').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
